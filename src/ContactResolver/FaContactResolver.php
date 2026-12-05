@@ -22,6 +22,10 @@ use ksfraser\FrontAccounting\Common\ContactResolver\Contract\ContactResolverInte
  *
  * @package ksfraser\FrontAccounting\Common\ContactResolver
  * @since   2.2.0
+ * @deprecated since 2.3.0 — use ksf_FA_Person/ksf_FA_Contact hook responders
+ *             (get_person/set_person/exists_person, get_contact/set_contact/
+ *             exists_contact) instead. This class remains for backward
+ *             compatibility but new code must use the owning modules.
  */
 
 final class FaContactResolver implements ContactResolverInterface
@@ -38,6 +42,13 @@ final class FaContactResolver implements ContactResolverInterface
      */
     public function __construct(?FaPersonResolver $personResolver = null)
     {
+        trigger_error(
+            'ksf_FA_Common\\ContactResolver\\FaContactResolver is deprecated. ' .
+            'Use ksf_FA_Person hook responders (get_person/set_person/' .
+            'exists_person) and ksf_FA_Contact hook responders ' .
+            '(get_contact/set_contact/exists_contact) instead.',
+            E_USER_DEPRECATED
+        );
         $this->personResolver = $personResolver !== null ? $personResolver : new FaPersonResolver();
     }
 

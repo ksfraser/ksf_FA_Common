@@ -7,6 +7,10 @@
  *
  * @package ksfraser\FrontAccounting\Common\ContactResolver
  * @since   2.3.0
+ * @deprecated since 2.3.0 — use ksf_FA_Person hook responders
+ *             (get_person/set_person/exists_person) instead. This class
+ *             remains for backward compatibility but new code must use the
+ *             owning module.
  */
 
 declare(strict_types=1);
@@ -20,11 +24,29 @@ use ksfraser\FrontAccounting\Common\ContactResolver\Contract\PersonResolverInter
  *
  * @package ksfraser\FrontAccounting\Common\ContactResolver
  * @since   2.3.0
+ * @deprecated since 2.3.0 — use ksf_FA_Person hook responders instead.
  */
 final class FaPersonResolver implements PersonResolverInterface
 {
     /** @var bool Whether the native CRM include has already been attempted */
     private static $includeAttempted = false;
+
+    /**
+     * Resolve one person by its person id.
+     *
+     * @param int $personId Person id
+     *
+     * @return Contact|null The person, or null when there is no such person
+     */
+    public function __construct()
+    {
+        trigger_error(
+            'ksf_FA_Common\\ContactResolver\\FaPersonResolver is deprecated. ' .
+            'Use ksf_FA_Person hook responders (get_person/set_person/' .
+            'exists_person) instead.',
+            E_USER_DEPRECATED
+        );
+    }
 
     /**
      * Resolve one person by its person id.
