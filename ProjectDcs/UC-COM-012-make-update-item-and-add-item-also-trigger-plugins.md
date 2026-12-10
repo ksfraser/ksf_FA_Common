@@ -1,6 +1,6 @@
 # UC-COM-012 — Make Update_Item and Add_Item also trigger plugins
 
-@BABOK Related: (standalone import — no BR ancestor) — imported from Mantis #0000011
+@BABOK Related: UC-COM-012, BR-COM-003
 Status: Imported (new / open) — needs review
 Module: ksf_FA_Common
 Imported as: Use Case (Mantis type: IDEA)
@@ -19,11 +19,14 @@ called by inventory/manage/items.php
 
 ## Relationships
 
-**Parent:** _none (root requirement)_
+**Parent:** `ksf_FA_Common/ProjectDcs/BR-COM-003-trigger-integrations-upon-order-status-change.md`
 
 **Children:** _none_
 
 **Related:** _none_
+
+**Requirements covered:** BR-COM-003
+**Tests:** UAT-COM-003
 
 ## Source & traceability
 

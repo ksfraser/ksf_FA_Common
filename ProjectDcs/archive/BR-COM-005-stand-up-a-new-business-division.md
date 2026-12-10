@@ -1,3 +1,5 @@
+> **ARCHIVED** — superseded by `BR-COM-009-stand-up-a-new-business-division.md` (identical requirement, root Mantis #229).
+
 # BR-COM-005 — Stand up a new Business Division
 
 @BABOK Related: BABOK 7.2 (Requirements Analysis) — imported from Mantis #0000225
@@ -17,6 +19,8 @@ Each division will have a set of accounting codes, dimensions and other back end
 Have a module that takes those values against a set of "common" GL/dim titles and create each in turn.
 
 ## Relationships
+
+**Superseded by:** `ksf_FA_Common/ProjectDcs/BR-COM-009-stand-up-a-new-business-division.md`
 
 **Parent:** `ksf_FA_Common/ProjectDcs/BR-COM-009-stand-up-a-new-business-division.md` ([#0000229](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=229))
 

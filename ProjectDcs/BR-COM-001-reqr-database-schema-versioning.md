@@ -18,6 +18,10 @@ WordPress has a way of checking (especially WooCommerce).
 
 ## Relationships
 
+**Tests:** UAT-COM-001
+
+**Use Cases:** `ksf_FA_Common/ProjectDcs/UC-COM-015-database-schema-versioning.md`
+
 **Parent:** _none (root requirement)_
 
 **Children:** _none_

@@ -1,6 +1,6 @@
 # UC-COM-014 — AJAX in FA
 
-@BABOK Related: (standalone import — no BR ancestor) — imported from Mantis #0000636
+@BABOK Related: UC-COM-014, BR-COM-008
 Status: Imported (new / open) — needs review
 Module: ksf_FA_Common
 Imported as: Use Case (Mantis type: IDEA)
@@ -15,11 +15,14 @@ https://frontaccounting.com/fawiki/index.php?n=Devel.AjaxInFA
 
 ## Relationships
 
-**Parent:** _none (root requirement)_
+**Parent:** `ksf_FA_Common/ProjectDcs/BR-COM-008-stand-up-a-new-business-division-ui.md`
 
 **Children:** _none_
 
 **Related:** _none_
+
+**Requirements covered:** BR-COM-008
+**Tests:** UAT-COM-005
 
 ## Source & traceability
 

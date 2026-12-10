@@ -30,6 +30,10 @@ Only change the size to make bigger. Making smaller could lead to data loss.
 
 ## Relationships
 
+**Tests:** UAT-COM-006
+
+**Use Cases:** `ksf_FA_Common/ProjectDcs/UC-COM-020-automatic-database-upgrade.md`
+
 **Parent:** _none (root requirement)_
 
 **Children:** _none_

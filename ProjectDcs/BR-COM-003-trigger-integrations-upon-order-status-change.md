@@ -54,6 +54,10 @@ When Payed
 
 ## Relationships
 
+**Tests:** UAT-COM-003
+
+**Use Cases:** `ksf_FA_Common/ProjectDcs/UC-COM-012-make-update-item-and-add-item-also-trigger-plugins.md`, `ksf_FA_Common/ProjectDcs/UC-COM-017-trigger-integrations-on-order-status.md`
+
 **Parent:** _none (root requirement)_
 
 **Children:** _none_

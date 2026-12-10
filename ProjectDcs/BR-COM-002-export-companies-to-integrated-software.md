@@ -22,6 +22,10 @@ This requirement is independent of Auto exports of NEW company/contact
 
 ## Relationships
 
+**Tests:** UAT-COM-002
+
+**Use Cases:** `ksf_FA_Common/ProjectDcs/UC-COM-016-export-companies-to-integrated-software.md`
+
 **Parent:** _none (root requirement)_
 
 **Children:** _none_

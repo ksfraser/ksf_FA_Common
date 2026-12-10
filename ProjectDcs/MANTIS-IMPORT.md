@@ -318,7 +318,7 @@ Mantis source link and points back to this import log.
 | [#0000190](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=190) | BR | [`BR-COM-002-export-companies-to-integrated-software.md`](BR-COM-002-export-companies-to-integrated-software.md) |
 | [#0000193](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=193) | BR | [`BR-COM-003-trigger-integrations-upon-order-status-change.md`](BR-COM-003-trigger-integrations-upon-order-status-change.md) |
 | [#0000195](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=195) | BR | [`BR-COM-004-print-suppier-invoice-range.md`](BR-COM-004-print-suppier-invoice-range.md) |
-| [#0000225](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=225) | BR | [`BR-COM-005-stand-up-a-new-business-division.md`](BR-COM-005-stand-up-a-new-business-division.md) |
+| [#0000225](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=225) | BR | [`archive/BR-COM-005-stand-up-a-new-business-division.md`](archive/BR-COM-005-stand-up-a-new-business-division.md) |
 | [#0000226](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=226) | BR | [`BR-COM-006-stand-up-a-new-business-division-store-template-values.md`](BR-COM-006-stand-up-a-new-business-division-store-template-values.md) |
 | [#0000227](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=227) | BR | [`BR-COM-007-stand-up-a-new-business-division-store-template-values-ui.md`](BR-COM-007-stand-up-a-new-business-division-store-template-values-ui.md) |
 | [#0000228](https://fhsws002.ksfraser.com/infra/software-devel/mantis/view.php?id=228) | BR | [`BR-COM-008-stand-up-a-new-business-division-ui.md`](BR-COM-008-stand-up-a-new-business-division-ui.md) |

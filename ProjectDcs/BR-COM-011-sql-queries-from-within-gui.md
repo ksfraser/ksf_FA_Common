@@ -26,6 +26,10 @@ Do we need to filter out INSERT/REPLACE/DELETE/DROP statements?
 
 ## Relationships
 
+**Tests:** UAT-COM-007
+
+**Use Cases:** `ksf_FA_Common/ProjectDcs/UC-COM-021-sql-queries-from-gui.md`
+
 **Parent:** _none (root requirement)_
 
 **Children:** _none_

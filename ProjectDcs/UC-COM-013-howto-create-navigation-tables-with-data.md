@@ -1,6 +1,6 @@
 # UC-COM-013 — HOWTO create navigation tables with data
 
-@BABOK Related: (standalone import — no BR ancestor) — imported from Mantis #0000631
+@BABOK Related: UC-COM-013, BR-COM-008
 Status: Imported (new / open) — needs review
 Module: ksf_FA_Common
 Imported as: Use Case (Mantis type: HOWTO)
@@ -15,11 +15,14 @@ https://www.kvcodes.com/2014/08/create-page-navigation-tables-frontaccounting/
 
 ## Relationships
 
-**Parent:** _none (root requirement)_
+**Parent:** `ksf_FA_Common/ProjectDcs/BR-COM-008-stand-up-a-new-business-division-ui.md`
 
 **Children:** _none_
 
 **Related:** _none_
+
+**Requirements covered:** BR-COM-008
+**Tests:** UAT-COM-005
 
 ## Source & traceability
 

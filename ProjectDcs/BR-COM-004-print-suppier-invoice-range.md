@@ -26,6 +26,10 @@ Reuse the code in view_supp_invoice.php so that we have a uniform appearance of 
 
 ## Relationships
 
+**Tests:** UAT-COM-004
+
+**Use Cases:** `ksf_FA_Common/ProjectDcs/UC-COM-018-print-supplier-invoice-range.md`
+
 **Parent:** _none (root requirement)_
 
 **Children:** _none_
