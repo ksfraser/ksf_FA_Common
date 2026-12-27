@@ -193,11 +193,12 @@ if (!defined($ksfModuleDepsSentinel) && !$ksfModuleDepsWasDeclared) {
                 display_warning($message);
             } else {
                 if (function_exists('hook_invoke_all')) {
-                    hook_invoke_all('ksf_log', [
+                    $payload = [
                         'module' => 'ksf_FA_Common',
                         'level' => 'error',
                         'message' => 'KSF ModuleDependencies: ' . $message,
-                    ]);
+                    ];
+                    hook_invoke_all('ksf_log', $payload);
                 }
             }
             return false;
