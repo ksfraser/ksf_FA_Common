@@ -14,9 +14,6 @@
         </include>
     </source>
     <coverage>
-        <include>
-            <directory>src</directory>
-        </include>
         <report>
             <text outputFile="php://stdout"/>
             <html outputDirectory="build/coverage"/>

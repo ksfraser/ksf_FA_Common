@@ -173,49 +173,47 @@ final class FaContactResolver implements ContactResolverInterface
 
         $this->ensureNativeFunctions();
 
-        if (!function_exists('db_query')) {
-            return null;
+        $row = $this->callFa('get_crm_contact', [$contactId]);
+        if (\is_array($row) && isset($row['person_id'])) {
+            // get_crm_contact() returns t.type, t.action, p.*, r.person_id, r.id —
+            // so 'id' is the CONTACT id and 'person_id' is the PERSON id.
+            return Contact::fromArray([
+                'id'         => $row['person_id'],
+                'name'       => $row['name'] ?? '',
+                'name2'      => $row['name2'] ?? '',
+                'email'      => $row['email'] ?? '',
+                'phone'      => $row['phone'] ?? '',
+                'phone2'     => $row['phone2'] ?? '',
+                'ref'        => $row['ref'] ?? '',
+                'address'    => $row['address'] ?? '',
+                'type'       => $row['type'] ?? null,
+                'action'     => $row['action'] ?? null,
+                'contact_id' => $row['id'] ?? null,
+                'inactive'   => $row['inactive'] ?? false,
+            ]);
         }
 
-        // Get table prefix from global config — TB_PREF may not be defined
-        // when called from certain contexts (e.g., during FA bootstrap).
-        global $db_connections;
-        $tbpref = $db_connections[0]['tbpref'] ?? '0_';
-
-        // Query crm_contacts directly for the person_id, then get_crm_person()
-        // for person data. This avoids get_crm_contact() which does an INNER
-        // JOIN with crm_categories and can return nothing when the category
-        // row doesn't match.
-        $sql = "SELECT r.person_id FROM " . $tbpref . "crm_contacts r WHERE r.id = " . (int) $contactId;
-        $result = db_query($sql);
-        if ($result === false || !($row = db_fetch_assoc($result))) {
-            return null;
+        // Fallback: maybe the ID is actually a person_id (crm_persons.id),
+        // not a contact relation id (crm_contacts.id). Try person lookup directly.
+        $person = $this->callFa('get_crm_person', [$contactId]);
+        if (\is_array($person) && isset($person['id'])) {
+            return Contact::fromArray([
+                'id'         => $person['id'],
+                'name'       => $person['name'] ?? '',
+                'name2'      => $person['name2'] ?? '',
+                'email'      => $person['email'] ?? '',
+                'phone'      => $person['phone'] ?? '',
+                'phone2'     => $person['phone2'] ?? '',
+                'ref'        => $person['ref'] ?? '',
+                'address'    => $person['address'] ?? '',
+                'type'       => null,
+                'action'     => null,
+                'contact_id' => null,
+                'inactive'   => $person['inactive'] ?? false,
+            ]);
         }
 
-        $personId = (int) $row['person_id'];
-
-        // Get person data directly from crm_persons — don't rely on
-        // get_crm_person() which may not be defined in all contexts.
-        $sql = "SELECT * FROM " . $tbpref . "crm_persons WHERE id = " . $personId;
-        $result = db_query($sql);
-        if ($result === false || !($personRow = db_fetch_assoc($result))) {
-            return null;
-        }
-
-        return Contact::fromArray([
-            'id'         => $personRow['id'],
-            'name'       => $personRow['name'] ?? '',
-            'name2'      => $personRow['name2'] ?? '',
-            'email'      => $personRow['email'] ?? '',
-            'phone'      => $personRow['phone'] ?? '',
-            'phone2'     => $personRow['phone2'] ?? '',
-            'ref'        => $personRow['ref'] ?? '',
-            'address'    => $personRow['address'] ?? '',
-            'type'       => $personRow['type'] ?? null,
-            'action'     => $personRow['action'] ?? null,
-            'contact_id' => $contactId,
-            'inactive'   => $personRow['inactive'] ?? false,
-        ]);
+        return null;
     }
 
     /**
@@ -313,6 +311,6 @@ final class FaContactResolver implements ContactResolverInterface
             return $rows;
         }
 
-        return $rows;
+        return [];
     }
 }
