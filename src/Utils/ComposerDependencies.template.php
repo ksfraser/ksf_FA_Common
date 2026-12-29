@@ -14,7 +14,7 @@ declare(strict_types=1);
  * Then call it at the VERY TOP of your hooks.php, before any other requires:
  *
  *     require_once __DIR__ . '/ComposerDependencies.php';
- *     \ksfraser\FrontAccounting\HRM\Utils\ComposerDependencies::ensure(__DIR__);
+ *     \ksfraser\FrontAccounting\HRM\Utils\ComposerDependencies::ensure(__DIR__, $devMode = false);
  *
  * The guard is namespace-scoped and intentional:
  *  - Each module that DOES rename MODULENAME gets its own class in its own
@@ -49,7 +49,20 @@ if (!defined($ksfModuleComposerDepsSentinel) && !$ksfModuleComposerDepsWasDeclar
 
     final class ComposerDependencies
     {
-        public static function ensure(string $moduleDir): bool
+        /**
+         * Ensure Composer dependencies are installed for a module.
+         *
+         * Solves the chicken-and-egg problem: vendor/ doesn't exist until
+         * composer runs, but we need to run composer to create vendor/.
+         *
+         * @param string $moduleDir Absolute path to the module root directory
+         * @param bool   $devMode   When true, installs without --no-dev so
+         *                          require-dev (e.g. phpunit) is available.
+         *                          When false (deploy), uses --no-dev to avoid
+         *                          PHP 8+ transitive deps on a PHP 7.x container.
+         * @return bool True if vendor/autoload.php exists after the call
+         */
+        public static function ensure(string $moduleDir, bool $devMode = false): bool
         {
             $autoloadPath = $moduleDir . '/vendor/autoload.php';
             if (file_exists($autoloadPath)) {
@@ -61,10 +74,15 @@ if (!defined($ksfModuleComposerDepsSentinel) && !$ksfModuleComposerDepsWasDeclar
                 return false;
             }
 
+            $cwd = getcwd();
             chdir($moduleDir);
+
+            $devFlag = $devMode ? '' : '--no-dev';
             $output = [];
             $returnCode = 0;
-            exec('composer install --no-interaction --prefer-dist 2>&1', $output, $returnCode);
+            exec("composer install {$devFlag} --no-interaction --prefer-dist 2>&1", $output, $returnCode);
+            chdir($cwd);
+
             if ($returnCode !== 0) {
                 error_log('KSF Module: composer install failed: ' . implode("\n", $output));
             }

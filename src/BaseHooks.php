@@ -39,12 +39,19 @@ class BaseHooks
         
         $output = [];
         $returnCode = 0;
-        exec('composer install --no-interaction --prefer-dist 2>&1', $output, $returnCode);
+        exec('composer install --no-dev --no-interaction --prefer-dist 2>&1', $output, $returnCode);
         
         chdir($cwd);
         
         if ($returnCode !== 0) {
-            error_log('KSF Module: composer install failed: ' . implode("\n", $output));
+            if (function_exists('hook_invoke_all')) {
+                $payload = [
+                    'module' => 'ksf_FA_Common',
+                    'level' => 'error',
+                    'message' => 'KSF Module: composer install failed: ' . implode("\n", $output),
+                ];
+                hook_invoke_all('ksf_log', $payload);
+            }
             return false;
         }
         

@@ -44,13 +44,21 @@ class ComposerInstaller
         $output = [];
         $returnCode = 0;
         
-        exec('composer install --no-interaction --prefer-dist 2>&1', $output, $returnCode);
+        exec('composer install --no-dev --no-interaction --prefer-dist 2>&1', $output, $returnCode);
         
         chdir($cwd);
         
         if ($returnCode !== 0) {
             $this->errors = $output;
-            error_log('KSF Module: composer install failed: ' . implode("\n", $output));
+            if (function_exists('hook_invoke_all')) {
+                $payload = [
+                    'module' => 'ksf_FA_Common',
+                    'level' => 'error',
+                    'message' => 'composer install failed',
+                    'context' => ['output' => implode("\n", $output)],
+                ];
+                hook_invoke_all('ksf_log', $payload);
+            }
             return false;
         }
         

@@ -120,9 +120,16 @@ class hooks_ksf_FA_<Module> extends hooks {
         chdir($module_dir);
         $output = [];
         $return_code = 0;
-        exec('composer install --no-interaction --prefer-dist 2>&1', $output, $return_code);
+        exec('composer install --no-dev --no-interaction --prefer-dist 2>&1', $output, $return_code);
         if ($return_code !== 0) {
-            error_log('KSF Module: composer install failed: ' . implode("\n", $output));
+            if (function_exists('hook_invoke_all')) {
+                $payload = [
+                    'module' => 'ksf_FA_Common',
+                    'level' => 'error',
+                    'message' => 'KSF Module: composer install failed: ' . implode("\n", $output),
+                ];
+                hook_invoke_all('ksf_log', $payload);
+            }
         }
     }
 }

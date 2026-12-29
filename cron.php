@@ -104,7 +104,14 @@ function db_query($sql, $err_msg = null)
         if ($err_msg !== null && $err_msg !== '') {
             $err = $err_msg . "\n" . $err;
         }
-        error_log('[ksf scheduler] db_query: ' . $err);
+        if (function_exists('hook_invoke_all')) {
+            $payload = [
+                'module' => 'ksf_FA_Common',
+                'level' => 'error',
+                'message' => '[ksf scheduler] db_query: ' . $err,
+            ];
+            hook_invoke_all('ksf_log', $payload);
+        }
     }
     return $result;
 }

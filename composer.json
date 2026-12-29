@@ -11,7 +11,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Ksfraser\\FrontAccounting\\Common\\": "src/",
+            "ksfraser\\FrontAccounting\\Common\\": "src/",
             "Ksfraser\\Frontaccounting\\HTML\\": "src/HTML/"
         },
         "files": [

@@ -59,3 +59,14 @@ The `SS_ksf_FA_<Module>` base constant is defined per-module (typically a distin
 - Check `db.inc` files (not just `*.php`) for PHP version compatibility
 - Add PHPUnit suite if module lacks one
 - Deploy updated `AGENTS_ARCH.md` to all holders (hardlinked file)
+
+## TODO — Cross-module logging/media
+
+- Sweep ALL `*_FA_*` modules: replace `error_log()` and other native PHP logging with `ksf_FA_Logging` hook-based logging (container stderr/journal is unreliable for FA module diagnostics; FA native logging is inconsistent).
+
+## TODO — Workflow / State Machine
+
+- Extract `ksf_FA_Common/src/Workflow/` (`StateMachine`, `ProcessDefinition`, `FaStateStore`, `StepEngine`, `CriteriaEvaluator`, `WorkflowRegistry`, `CalcRegistry`) into its own library so `ksf_FA_Common` stays lean and the workflow engine can be versioned independently.
+- Until extracted, `src/Workflow/` is the prototype — do not treat it as final.
+- Every module must expose `before_<action>` / `after_<action>` hooks (e.g. `customer_before_save`, `ticket_after_resolve`, `quote_after_accepted`) so the workflow library can fire on state transitions via `hook_invoke_all()` without modules knowing about workflow.
+- Workflow "legs" (from_state → to_state + condition JSON + ordered action list) should be stored in dedicated workflow tables, not hardcoded in module state machines. Modules own their data; workflow owns transitions.
