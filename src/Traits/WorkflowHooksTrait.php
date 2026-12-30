@@ -107,6 +107,46 @@ trait WorkflowHooksTrait
     }
 
     // Convenience methods for common hook points
+    /**
+     * before_save — convert the module's public DTO fields into the payload array,
+     * then fire the before_save workflow hook.
+     *
+     * Modules override this to map their record's public properties into $payload
+     * before other hook subscribers see it. The default implementation extracts
+     * public properties from $this (the hooks object) into the payload.
+     *
+     * @param string $recordType The record type identifier
+     * @param array  $payload    Data passed by reference
+     * @return array Modified payload
+     */
+    public function before_save(string $recordType, array &$payload): array
+    {
+        // Convert public fields of this hooks object into the payload array.
+        // Modules that need specific fields should override this method.
+        foreach (get_object_vars($this) as $key => $value) {
+            if (!is_object($value) && !is_array($value)) {
+                $payload[$key] = $value;
+            }
+        }
+
+        return $this->fireWorkflowHook($recordType, 'before_save', $payload);
+    }
+
+    /**
+     * after_save — notification-style hook fired after a record is saved.
+     *
+     * Default implementation is a no-op passthrough. Modules override this to
+     * emit notifications (e.g. "You've been assigned a record").
+     *
+     * @param string $recordType The record type identifier
+     * @param array  $payload    Data passed by reference
+     * @return array Modified payload
+     */
+    public function after_save(string $recordType, array &$payload): array
+    {
+        return $this->fireWorkflowHook($recordType, 'after_save', $payload);
+    }
+
     public function firePreSaveHook(string $recordType, array &$payload): array
     {
         return $this->fireWorkflowHook($recordType, 'before_save', $payload);
